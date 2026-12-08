@@ -6,6 +6,13 @@ Handy Git hooks to integrate with [pre-commit](http://pre-commit.com/) framework
 
 # Changelog #
 
+* v1.9.0 (2026-12-08)
+  * New `require-braces` hook, ensures each `if`, `else`, `for`, `while` and `do` of QML and
+    JavaScript files  has braces around its body. Can fix it too!
+  * Documented how to exclude whole files from `no-ai-slop` scanning, using pre-commit's own
+    `exclude` key.
+
+
 * v1.8.0 (2026-08-09)
   * New `commit-msg` hook, rejects commit messages spanning too many lines or having too long lines.
 

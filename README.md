@@ -9,13 +9,21 @@ Handy Git hooks to integrate with [pre-commit](http://pre-commit.com/) framework
 - [Configure pre-commit](#configure-pre-commit)
 - [Two ways to invoke pre-commit](#two-ways-to-invoke-pre-commit)
 - **Available hooks**
-  * [branch-name](docs/branch-name.md) - verifies the current Git branch name matches a required regular expression (runs at `pre-push`).
+  * [branch-name](docs/branch-name.md) - verifies the current Git branch name matches a required
+    regular expression (runs at `pre-push`).
   * [checkstyle-jar](docs/checkstyle-jar.md) - runs the Checkstyle JAR against modified Java files.
-  * [commit-msg](docs/commit-msg.md) - rejects commit messages spanning too many lines or having too long lines (runs at `commit-msg`).
-  * [composer-lock-in-sync](docs/composer-lock-in-sync.md) - verifies Composer's `composer.lock` is not older than `composer.json`.
-  * [end-of-file](docs/end-of-file.md) - ensures each file is empty or ends with exactly one newline.
-  * [no-ai-slop](docs/no-ai-slop.md) - fails when modified text files contain forbidden typographic characters (em/en dashes, curly quotes, etc.).
-  * [trailing-whitespaces](docs/trailing-whitespaces.md) - detects (and optionally strips) trailing whitespace.
+  * [commit-msg](docs/commit-msg.md) - rejects commit messages spanning too many lines or having too
+    long lines (runs at `commit-msg`).
+  * [composer-lock-in-sync](docs/composer-lock-in-sync.md) - verifies Composer's `composer.lock` is
+    not older than `composer.json`.
+  * [end-of-file](docs/end-of-file.md) - ensures each file is empty or ends with exactly one
+    newline.
+  * [no-ai-slop](docs/no-ai-slop.md) - fails when modified text files contain forbidden typographic
+    characters (em/en dashes, curly quotes, etc.).
+  * [require-braces](docs/require-braces.md) - ensures each `if`, `else`, `for`, `while` and `do`
+    of QML and JavaScript files has braces around its body.
+  * [trailing-whitespaces](docs/trailing-whitespaces.md) - detects (and optionally strips) trailing
+    whitespace.
 - [License](#license)
 
 <!--TOC-->
@@ -41,6 +49,8 @@ Add `.pre-commit-config.yaml` config file to in your project:
       # args: [ '--max-lines=1', '--max-length=100' ]
     - id: end-of-file
       # exclude_types: ['xml','png','jpeg','svg']
+      # args: [ '--fix=yes' ]
+    - id: require-braces
       # args: [ '--fix=yes' ]
     - id: trailing-whitespaces
       # exclude_types: ['xml','png','jpeg','svg']
