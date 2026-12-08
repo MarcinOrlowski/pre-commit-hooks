@@ -1,0 +1,71 @@
+#
+# Git pre-commit framework config for Logisim-evolution project.
+#
+# See: https://github.com/logisim-evolution/logisim-evolution/blob/master/docs/developers.md
+# for more information and setup guide.
+#
+# See https://pre-commit.com for more information about pre-commit.
+# See https://pre-commit.com/hooks.html for more available hooks.
+#
+# To disable specified hook during commit:
+#   SKIP=flake8 git commit -m "foo"
+#
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # Prevent giant files from being committed
+      - id: check-added-large-files
+        args: ['--maxkb=1555550']
+      # This hook checks yaml files for parseable syntax
+      - id: check-yaml
+      # forbid files which have a UTF-8 byte-order marker
+      - id: fix-byte-order-marker
+      # Check for files that would conflict in case-insensitive filesystems
+      - id: check-case-conflict
+      # Ensures that (non-binary) executables have a shebang.
+      - id: check-executables-have-shebangs
+      # Check for files that contain merge conflict strings
+      - id: check-merge-conflict
+      # Prevent addition of new git submodules
+      - id: forbid-new-submodules
+      # Replaces or checks mixed line ending
+      - id: mixed-line-ending
+        args: ['--fix=no']
+
+  - repo: https://github.com/pre-commit/pygrep-hooks
+    rev: v1.10.0
+    hooks:
+      # Forbid files which have a UTF-8 Unicode replacement character
+      - id: text-unicode-replacement-char
+      ## Detect common mistake of using single backticks when writing rst
+      #- id: rst-backticks
+      ## Detect mistake of rst directive not ending with double colon
+      #- id: rst-directive-colons
+      ## Detect mistake of inline code touching normal text in rst
+      #- id: rst-inline-touching-normal
+
+  - repo: https://github.com/jumanjihouse/pre-commit-hooks
+    rev: 3.0.0
+    hooks:
+      # Non-executable shell script filename ends in .sh
+      - id: script-must-have-extension
+
+  - repo: https://github.com/Lucas-C/pre-commit-hooks
+    rev: v1.5.6
+    hooks:
+      # Forbid files containing CRLF end-lines to be committed
+      - id: forbid-crlf
+
+  - repo: https://github.com/MarcinOrlowski/pre-commit-hooks
+    rev: 1.8.0
+    hooks:
+      - id: no-ai-slop
+        # These two files must contain the forbidden characters: one defines the
+        # default set, the other documents it. Everything else is scanned.
+        exclude: '^(hooks/no_ai_slop\.py|docs/no-ai-slop\.md)$'
+      - id: composer-lock-in-sync
+      - id: commit-msg
+        stages: [ commit-msg ]
+
+
