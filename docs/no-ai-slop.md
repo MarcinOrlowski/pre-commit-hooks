@@ -17,6 +17,7 @@ Handy Git hooks to integrate with [pre-commit](http://pre-commit.com/) framework
   - [composer-lock-in-sync](composer-lock-in-sync.md)
   - [end-of-file](end-of-file.md)
   - **no-ai-slop**
+  - [require-braces](require-braces.md)
   - [trailing-whitespaces](trailing-whitespaces.md)
 
 <!--TOC-->

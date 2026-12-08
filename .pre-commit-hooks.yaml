@@ -60,6 +60,13 @@
     language: python
     types: [text]
 
+-   id: require-braces
+    name: Check QML and JavaScript statements have braces
+    description: "Looks for if/else/for/while/do bodies with no braces around them. Can fix it too!"
+    entry: mor-require-braces
+    language: python
+    files: '\.(qml|js)$'
+
 -   id: no-op
     name: Do-nothing hook
     description: "[DEV] Dummy NO-OP hook."

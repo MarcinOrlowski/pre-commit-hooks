@@ -12,7 +12,7 @@ setup(
     name = 'hooks',
     description = 'Some useful Git hooks for pre-commit',
     url = 'https://github.com/MarcinOrlowski/pre-commit-hooks',
-    version = '1.8.0',
+    version = '1.9.0',
 
     author = 'Marcin Orlowski',
 
@@ -43,6 +43,7 @@ setup(
             'mor-commit-msg = hooks.commit_msg:main',
             'mor-composer-lock-in-sync = hooks.composer_lock_in_sync:main',
             'mor-no-ai-slop = hooks.no_ai_slop:main',
+            'mor-require-braces = hooks.require_braces:main',
             'mor-no-op = hooks.no_op:main',
         ],
     },
